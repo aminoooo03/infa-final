@@ -25,9 +25,13 @@ jobs:
         uses: hashicorp/setup-terraform@v2
         with:
           terraform_version: 1.9.8
+      - name: Create GCP key file
+        run: echo '${{ secrets.GCP_SA_KEY }}' > /tmp/gcp-key.json
       - name: Terraform Init
         run: cd terraform && terraform init
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: /tmp/gcp-key.json
       - name: Terraform Plan
         run: cd terraform && terraform plan
         env:
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GCP_SA_KEY }}
+          GOOGLE_APPLICATION_CREDENTIALS: /tmp/gcp-key.json
